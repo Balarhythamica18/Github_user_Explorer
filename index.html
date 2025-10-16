@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub User Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>GitHub User Explorer</h1>
+    <p>Search GitHub profiles and learn async API programming</p>
+  </header>
+
+  <main class="dashboard">
+    <!-- Search -->
+    <section class="search-section">
+      <h2>Search GitHub Users</h2>
+      <div class="search-container">
+        <input id="usernameInput" type="text" placeholder="Enter GitHub username (e.g., Balarhythamica18)" />
+        <button id="searchBtn">Find User</button>
+      </div>
+      <div id="loadingMessage" class="loading hidden">Loading user data...</div>
+    </section>
+
+    <!-- Error -->
+    <section id="errorSection" class="error-section hidden">
+      <div class="error-message">
+        <h3>Error</h3>
+        <p id="errorText"></p>
+        <button id="tryAgainBtn">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="user-profile">
+      <h2>User Profile</h2>
+      <div id="userProfileCard" class="profile-card hidden">
+        <div class="profile-header">
+          <img id="userAvatar" src="" alt="User Avatar" class="avatar">
+          <div class="profile-info">
+            <h3 id="userName"></h3>
+            <p id="userUsername"></p>
+            <p id="userBio"></p>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div><strong>Company:</strong> <span id="userCompany"></span></div>
+          <div><strong>Location:</strong> <span id="userLocation"></span></div>
+          <div><strong>Website:</strong> <a id="userBlog" href="#" target="_blank"></a></div>
+          <div><strong>Joined:</strong> <span id="userJoined"></span></div>
+        </div>
+        <div class="profile-stats">
+          <div><strong id="repoCount">0</strong> Repositories</div>
+          <div><strong id="followerCount">0</strong> Followers</div>
+          <div><strong id="followingCount">0</strong> Following</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repositories -->
+    <section>
+      <h2>Repositories</h2>
+      <div id="repositoriesContainer" class="repositories-container hidden"></div>
+    </section>
+
+    <!-- Activity -->
+    <section>
+      <h2>Recent Activity</h2>
+      <div id="activityContainer" class="activity-container hidden"></div>
+    </section>
+
+    <!-- Followers/Following -->
+    <section class="social-section">
+      <div>
+        <h3>Followers</h3>
+        <div id="followersContainer" class="followers-container"></div>
+      </div>
+      <div>
+        <h3>Following</h3>
+        <div id="followingContainer" class="following-container"></div>
+      </div>
+    </section>
+
+    <!-- Organizations -->
+    <section>
+      <h2>Organizations</h2>
+      <div id="organizationsContainer" class="organizations-container hidden"></div>
+    </section>
+  </main>
+
+  <script src="github-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
